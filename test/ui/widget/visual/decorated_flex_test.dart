@@ -1,3 +1,5 @@
+import 'package:decorated_flutter/src/ui/widget/nonvisual/nil.widget.dart'
+    show NIL;
 import 'package:decorated_flutter/src/ui/widget/visual/decorated/buttons.widget.dart';
 import 'package:decorated_flutter/src/ui/widget/visual/decorated/decorated_flex.widget.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -122,6 +124,32 @@ void main() {
 
     expect(tester.getSize(find.byKey(const Key('first'))).width, 46);
     expect(tester.getTopLeft(find.byKey(const Key('second'))).dx, 54);
+  });
+
+  testWidgets('ignoreNil 移除占位间距并保留子项的 flex 权重', (tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: .ltr,
+        child: Align(
+          alignment: .topLeft,
+          child: DecoratedRow(
+            width: 100,
+            spacing: 10,
+            ignoreNil: true,
+            childrenFlex: .expanded([1, 2, 3]),
+            children: [
+              SizedBox(key: Key('first'), height: 10),
+              NIL,
+              SizedBox(key: Key('second'), height: 10),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.getSize(find.byKey(const Key('first'))).width, 22.5);
+    expect(tester.getTopLeft(find.byKey(const Key('second'))).dx, 32.5);
+    expect(tester.getSize(find.byKey(const Key('second'))).width, 67.5);
   });
 
   testWidgets('divider 保持优先于 spacing', (tester) async {

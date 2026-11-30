@@ -85,6 +85,7 @@ class DecoratedRow extends DecoratedFlex {
     super.clipOverflow,
     @Deprecated('使用decoratedScrollableConfig代替, 已无作用') super.topDividerConfig,
     super.decoratedScrollableConfig,
+    super.ignoreNil,
     super.children = const [],
   }) : super(direction: .horizontal);
 }
@@ -171,6 +172,7 @@ class DecoratedColumn extends DecoratedFlex {
     super.dividerThemeData,
     @Deprecated('使用decoratedScrollableConfig代替, 已无作用') super.topDividerConfig,
     super.decoratedScrollableConfig,
+    super.ignoreNil,
     super.children = const [],
   }) : super(direction: .vertical);
 }
@@ -257,6 +259,7 @@ class DecoratedFlex extends StatelessWidget {
     @Deprecated('使用decoratedScrollableConfig代替, 已无作用') this.topDividerConfig,
     this.decoratedScrollableConfig,
     this.clipOverflow,
+    this.ignoreNil = false,
     this.children = const [],
   }) : assert(
          itemSpacing == null || spacing == 0,
@@ -425,6 +428,9 @@ class DecoratedFlex extends StatelessWidget {
   /// 是否剪裁掉溢出部分
   final bool? clipOverflow;
 
+  /// 是否跳过直接子项中的 [NIL]，包括等价的 `const SizedBox.shrink()`。
+  final bool ignoreNil;
+
   /// 子元素
   final List<Widget> children;
 
@@ -432,26 +438,32 @@ class DecoratedFlex extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Widget> _children = children;
 
-    if (reverse == true) {
+    if (reverse == true && forceItemSameExtent != true) {
       _children = _children.reversed.toList();
     }
 
-    if (forceItemSameExtent == true) {
-      _children = children.map<Widget>((it) => Expanded(child: it)).toList();
-    } else if (childrenFlex != null) {
-      _children = [
-        for (int i = 0; i < _children.length; i++)
-          if (childrenFlex!.expanded)
-            Expanded(
-              flex: childrenFlex!.flex.getOrNull(i) ?? 1,
-              child: _children[i],
-            )
-          else
-            Flexible(
-              flex: childrenFlex!.flex.getOrNull(i) ?? 1,
-              child: _children[i],
-            ),
-      ];
+    if (childrenFlex case final FlexConfig config
+        when forceItemSameExtent != true) {
+      final flexChildren = <Widget>[];
+      for (var i = 0; i < _children.length; i++) {
+        final child = _children[i];
+        if (ignoreNil && identical(child, NIL)) continue;
+
+        final flex = config.flex.getOrNull(i) ?? 1;
+        flexChildren.add(
+          config.expanded
+              ? Expanded(flex: flex, child: child)
+              : Flexible(flex: flex, child: child),
+        );
+      }
+      _children = flexChildren;
+    } else {
+      if (ignoreNil) {
+        _children = _children.where((child) => !identical(child, NIL)).toList();
+      }
+      if (forceItemSameExtent == true) {
+        _children = _children.map<Widget>((it) => Expanded(child: it)).toList();
+      }
     }
 
     if (divider != null) {
