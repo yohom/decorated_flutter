@@ -275,6 +275,11 @@ extension List2DFutureX<T> on Future<List<List<T>>> {
 }
 
 extension NullableFutureX<T> on Future<T?> {
+  /// 值非空时执行 [action] 并等待结果，值为空时返回 null。
+  Future<R?> thenIfNonNull<R>(FutureOr<R> Function(T) action) {
+    return then<R?>((value) => value == null ? null : action(value));
+  }
+
   /// 根据值是否为null判断是否要执行[action]
   Future<T?> applyIfNonNull(ValueChanged<T> action) {
     return then((value) {
