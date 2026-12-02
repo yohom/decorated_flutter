@@ -13,7 +13,7 @@ typedef LoadingProgress = void Function(double progress, List<int> data);
 
 class ImageViewProvider extends ImageProvider {
   ImageViewProvider(
-    String uri, {
+    this.uri, {
     int? maxHeight,
     int? maxWidth,
     String? cacheKey,
@@ -31,6 +31,8 @@ class ImageViewProvider extends ImageProvider {
            : AssetImage(uri);
 
   final ImageProvider _delegate;
+
+  final String uri;
 
   /// 图片数据
   Future<Uint8List> get imageData => _delegate.imageData;
