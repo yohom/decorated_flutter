@@ -1,4 +1,5 @@
 ## 0.53.1
+- [🚀] 新增 `PullDownDismissible`，支持页面下拉时跟手缩放、松手关闭和回弹。
 - [🚀] `DecoratedFlex`、`DecoratedRow` 和 `DecoratedColumn` 支持通过 `ignoreNil` 跳过 `NIL` 子项。
 - [🚀] 新增 `thenIfNonNull` 扩展，异步结果非空时执行回调并等待其完成，结果为空时跳过回调并返回 `null`。
 - [🚀] `L.dioLogger()` 支持通过白名单或黑名单及 `*` 通配符过滤接口日志。
