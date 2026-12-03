@@ -458,10 +458,10 @@ class ImageView extends StatelessWidget {
                 alignment: alignment,
                 cacheKey: cacheKey,
                 fadeInDuration: fadeIn
-                    ? const Duration(milliseconds: 500)
+                    ? const Duration(milliseconds: 200)
                     : .zero,
                 fadeOutDuration: fadeIn
-                    ? const Duration(milliseconds: 1000)
+                    ? const Duration(milliseconds: 200)
                     : .zero,
               );
         if (logEnable) {
