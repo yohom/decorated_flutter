@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
 
 class TransparentRoute<T> extends PageRoute<T> {
-  TransparentRoute({required this.builder, super.settings})
-    : super(fullscreenDialog: false);
+  TransparentRoute({
+    required this.builder,
+    super.settings,
+    this.transitionDuration = const Duration(milliseconds: 350),
+  }) : super(fullscreenDialog: false);
 
   final WidgetBuilder builder;
 
@@ -19,7 +22,7 @@ class TransparentRoute<T> extends PageRoute<T> {
   bool get maintainState => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 350);
+  final Duration transitionDuration;
 
   @override
   Widget buildPage(
