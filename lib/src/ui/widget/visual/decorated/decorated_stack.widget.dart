@@ -16,6 +16,7 @@ class DecoratedStack extends StatelessWidget {
     this.textStyle,
     this.safeArea,
     this.onPressed,
+    this.pressStyle = .none,
     this.onLongPressed,
     this.onDoubleTap,
     this.onDoubleTapDown,
@@ -68,6 +69,7 @@ class DecoratedStack extends StatelessWidget {
   final SafeAreaConfig? safeArea;
 
   final ContextCallback? onPressed;
+  final PressStyle pressStyle;
   final ContextCallback? onDoubleTap;
   final ContextValueChanged<TapDownDetails>? onDoubleTapDown;
   final ContextValueChanged<TapDownDetails>? onTapDown;
@@ -225,7 +227,9 @@ class DecoratedStack extends StatelessWidget {
           onTapDown: onTapDown == null
               ? null
               : (detail) => onTapDown!(context, detail),
-          onTap: onPressed == null ? null : () => onPressed!(context),
+          onTap: onPressed == null || pressStyle == .spring
+              ? null
+              : () => onPressed!(context),
           onLongPress: onLongPressed == null
               ? null
               : () => onLongPressed!(context),
@@ -234,6 +238,10 @@ class DecoratedStack extends StatelessWidget {
           child: result,
         ),
       );
+    }
+
+    if (pressStyle == .spring && onPressed != null) {
+      result = SpringContainer(onPressed: onPressed!, child: result);
     }
 
     if (safeArea != null && !safeArea!.inner) {
