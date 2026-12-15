@@ -191,17 +191,19 @@ extension FutureX<T> on Future<T> {
     });
   }
 
-  /// 当前Future正常结束后执行pop
+  /// 当前 Future 正常结束后返回，单页返回时等待 maybePop 完成。
   Future<void> thenPop<R>({
     String? until,
     R? withValue,
     BuildContext? context,
   }) {
-    return then((_) {
+    return then((_) async {
       final navigator = context?.navigator ?? gNavigatorKey.currentState;
-      until == null
-          ? navigator?.maybePop<R>(withValue)
-          : navigator?.popUntil(ModalRoute.withName(until));
+      if (until == null) {
+        await navigator?.maybePop<R>(withValue);
+      } else {
+        navigator?.popUntil(ModalRoute.withName(until));
+      }
     });
   }
 
