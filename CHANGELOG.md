@@ -1,4 +1,5 @@
 ## 0.53.1
+- [🚀] 新增 `MarqueeText`，支持单行超长文本自动走马灯滚动;
 - [🚀] `DecoratedStack`支持配置弹簧按压样式;
 - [🚀] 新增 `PullDownDismissible`，支持页面下拉时跟手缩放、松手关闭和回弹。
 - [🚀] `DecoratedFlex`、`DecoratedRow` 和 `DecoratedColumn` 支持通过 `ignoreNil` 跳过 `NIL` 子项。
