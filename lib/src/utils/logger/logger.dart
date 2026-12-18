@@ -29,7 +29,7 @@ abstract class ILogger {
   void openPanel() {}
 
   /// 以可拖拽浮层打开日志面板
-  Future<void> openOverlay() async {}
+  Future<void> openOverlay({Widget? action}) async {}
 
   void dispose() {}
 

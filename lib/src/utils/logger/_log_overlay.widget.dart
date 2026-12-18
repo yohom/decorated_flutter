@@ -10,17 +10,23 @@ import 'package:talker_flutter/talker_flutter.dart';
 
 @internal
 class LogOverlay extends StatefulWidget {
-  const LogOverlay({super.key, required this.talker, required this.onClose});
+  const LogOverlay({
+    super.key,
+    required this.talker,
+    required this.onClose,
+    this.action,
+  });
 
   final Talker talker;
   final VoidCallback onClose;
+  final Widget? action;
 
   @override
   State<LogOverlay> createState() => _LogOverlayState();
 }
 
 class _LogOverlayState extends State<LogOverlay> {
-  static const _minimumSize = Size(240, 180);
+  Size get _minimumSize => Size(widget.action == null ? 240 : 288, 180);
   static const _minimizedSize = Size(52, 52);
   static const _minimizedBottomMargin = 80.0;
   var _size = const Size(360, 480);
@@ -78,7 +84,12 @@ class _LogOverlayState extends State<LogOverlay> {
             ),
             child: _isMinimized
                 ? _buildMinimized(available)
-                : _buildExpanded(available, expandedSize),
+                : FittedBox(
+                    child: SizedBox.fromSize(
+                      size: expandedSize,
+                      child: _buildExpanded(available, expandedSize),
+                    ),
+                  ),
           ),
         ),
       ],
@@ -109,6 +120,7 @@ class _LogOverlayState extends State<LogOverlay> {
                 icon: const Icon(Icons.ios_share_outlined, color: Colors.white),
                 tooltip: '分享日志',
               ),
+              ?widget.action,
               const Spacer(),
               IconButton(
                 onPressed: () =>

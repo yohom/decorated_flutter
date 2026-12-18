@@ -17,6 +17,9 @@ class Logger extends ILogger {
   );
   Completer<void>? _overlayCompleter;
 
+  /// 截图时可暂时隐藏浮层，保留窗口位置和展开状态。
+  final overlayVisible = ValueNotifier(true);
+
   String get _context {
     try {
       final stackTrace = StackTrace.current;
@@ -71,7 +74,7 @@ class Logger extends ILogger {
   }
 
   @override
-  Future<void> openOverlay() {
+  Future<void> openOverlay({Widget? action}) {
     final currentCompleter = _overlayCompleter;
     if (currentCompleter != null) return currentCompleter.future;
 
@@ -81,13 +84,19 @@ class Logger extends ILogger {
     final completer = Completer<void>();
     late final OverlayEntry entry;
     entry = OverlayEntry(
-      builder: (_) => LogOverlay(
-        talker: _talker,
-        onClose: () {
-          entry.remove();
-          _overlayCompleter = null;
-          completer.complete();
-        },
+      builder: (_) => ValueListenableBuilder<bool>(
+        valueListenable: overlayVisible,
+        builder: (_, visible, child) =>
+            Offstage(offstage: !visible, child: child),
+        child: LogOverlay(
+          action: action,
+          talker: _talker,
+          onClose: () {
+            entry.remove();
+            _overlayCompleter = null;
+            completer.complete();
+          },
+        ),
       ),
     );
     _overlayCompleter = completer;
