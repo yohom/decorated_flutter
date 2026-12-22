@@ -1,9 +1,9 @@
-import 'package:decorated_flutter/src/extension/extension.export.dart';
 import 'package:material_ui/material_ui.dart';
 
 class PreferredTabController extends StatelessWidget {
   const PreferredTabController({
     super.key,
+    this.initialIndex = 0,
     this.onTabChanged,
     this.notifier,
     required this.length,
@@ -13,12 +13,14 @@ class PreferredTabController extends StatelessWidget {
   final ValueChanged<int>? onTabChanged;
   final ValueNotifier<int>? notifier;
   final int length;
+  final int initialIndex;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: length,
+      initialIndex: initialIndex,
       child: _ChildWrapper(
         notifier: notifier,
         onTabChanged: onTabChanged,
@@ -49,13 +51,24 @@ class _ChildWrapperState extends State<_ChildWrapper> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      _tabController = context.tabController;
-      if (mounted) {
-        _tabController!.addListener(_handleCallback);
-        widget.notifier?.addListener(_handleNotify);
-      }
-    });
+    widget.notifier?.addListener(_handleNotify);
+  }
+
+  @override
+  void didUpdateWidget(_ChildWrapper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.notifier == oldWidget.notifier) return;
+    oldWidget.notifier?.removeListener(_handleNotify);
+    widget.notifier?.addListener(_handleNotify);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final controller = DefaultTabController.of(context);
+    if (identical(controller, _tabController)) return;
+    _tabController?.removeListener(_handleCallback);
+    _tabController = controller..addListener(_handleCallback);
   }
 
   @override
@@ -65,7 +78,7 @@ class _ChildWrapperState extends State<_ChildWrapper> {
 
   @override
   void dispose() {
-    _tabController!.removeListener(_handleCallback);
+    _tabController?.removeListener(_handleCallback);
     widget.notifier?.removeListener(_handleNotify);
     super.dispose();
   }
