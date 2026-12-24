@@ -89,7 +89,9 @@ class _ChildWrapperState extends State<_ChildWrapper> {
 
   void _handleCallback() {
     if (mounted && !_tabController!.indexIsChanging) {
-      widget.onTabChanged?.call(_tabController!.index);
+      final index = _tabController!.index;
+      widget.notifier?.value = index;
+      widget.onTabChanged?.call(index);
     }
   }
 }

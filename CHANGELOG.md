@@ -1,4 +1,5 @@
 ## 0.53.1
+- [🐛] 修复 `PreferredTabController` 点击或滑动切换页签后 `notifier` 未同步选中索引的问题。
 - [🚀] `PreferredTabController` 支持通过 `initialIndex` 指定初始页签。
 - [🚀] 日志悬浮窗支持通过 `L.openOverlay(action: ...)` 添加工具栏按钮，截图时可通过 `L.overlayVisible` 暂时隐藏窗口。
 - [🐛] 修复 `thenPop()` 在页面返回前就执行后续回调，导致紧接着打开的新页面可能消失的问题。
