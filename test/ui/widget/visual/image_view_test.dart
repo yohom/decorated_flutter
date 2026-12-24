@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('网络图片默认淡入和淡出时长为200毫秒', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: ImageView('https://example.com/image.jpg')),
+      MaterialApp(home: ImageView('https://example.com/image.jpg')),
     );
 
     final image = tester.widget<CachedNetworkImage>(
