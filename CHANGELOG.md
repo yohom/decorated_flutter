@@ -1,4 +1,5 @@
 ## 0.53.2
+- [🚀] 新增 `GradientBorder`，支持通过 `BoxDecoration.border` 绘制圆形和圆角矩形渐变边框。
 - [🚀] 新增 `Future.logElapsed()`，以秒记录异步任务的耗时，保留三位小数，并透传原始结果或异常。
 
 ## 0.53.1
