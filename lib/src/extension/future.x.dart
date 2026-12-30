@@ -33,6 +33,19 @@ extension FutureX<T> on Future<T> {
     return _loadingStreamController.stream;
   }
 
+  /// 从调用扩展开始计时，完成时记录耗时并透传结果或异常
+  Future<T> logElapsed(String label) {
+    final stopwatch = Stopwatch()..start();
+    return whenComplete(() {
+      try {
+        final seconds = stopwatch.elapsedMicroseconds / Duration.microsecondsPerSecond;
+        L.i('$label 耗时 ${seconds.toStringAsFixed(3)} s');
+      } catch (_) {
+        // 日志失败不能覆盖业务结果或异常
+      }
+    });
+  }
+
   /// 造型为[R]类型
   Future<R> cast<R>() {
     return then((data) => data as R);
