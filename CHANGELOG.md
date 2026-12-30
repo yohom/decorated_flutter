@@ -1,3 +1,6 @@
+## next
+- [🚀] 新增 `Future.logElapsed()`，以秒记录异步任务的耗时，保留三位小数，并透传原始结果或异常。
+
 ## 0.53.1
 - [🐛] 修复 `PreferredTabController` 点击或滑动切换页签后 `notifier` 未同步选中索引的问题。
 - [🚀] `PreferredTabController` 支持通过 `initialIndex` 指定初始页签。

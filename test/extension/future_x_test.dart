@@ -8,6 +8,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('计时等待原任务完成并透传原对象', () async {
+    final task = Completer<Object>();
+    final value = Object();
+    var completed = false;
+    final result = task.future.logElapsed('成功任务')..then((_) => completed = true);
+    await Future<void>.delayed(Duration.zero);
+    expect(completed, isFalse);
+    task.complete(value);
+    expect(await result, same(value));
+  });
+
+  test('计时保留原异常和堆栈', () async {
+    final error = StateError('失败');
+    final stack = StackTrace.current;
+    try {
+      await Future<void>.error(error, stack).logElapsed('失败任务');
+      fail('应抛出原异常');
+    } catch (e, trace) {
+      expect(e, same(error));
+      expect(trace, same(stack));
+    }
+  });
+
   testWidgets('thenPop 等待当前页面返回后再执行后续回调', (tester) async {
     await tester.pumpWidget(
       MaterialApp(navigatorKey: gNavigatorKey, home: const SizedBox()),
